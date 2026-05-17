@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% set active = "patients" %}
+{% block page_title %}Patient: {{ patient.name }}{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <a href="/admin/patients" class="btn btn-outline btn-sm">← Back</a>
+  <a href="/admin/patients/{{ patient.id }}/pdf" class="btn btn-pdf">📄 Download Patient PDF</a>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-header"><h3>🧑‍⚕️ Patient Information</h3></div>
+    <div class="card-body">
+      <table>
+        <tr><th>Patient ID</th><td><b style="color:var(--sea)">{{ patient.id }}</b></td></tr>
+        <tr><th>Name</th><td>{{ patient.name }}</td></tr>
+        <tr><th>Age</th><td>{{ patient.age }} years</td></tr>
+        <tr><th>Gender</th><td>{{ patient.gender }}</td></tr>
+        <tr><th>Blood Group</th><td><span class="badge badge-info">{{ patient.blood_group or '—' }}</span></td></tr>
+        <tr><th>Phone</th><td>{{ patient.phone }}</td></tr>
+        <tr><th>Email</th><td>{{ patient.email or '—' }}</td></tr>
+        <tr><th>Address</th><td>{{ patient.address or '—' }}</td></tr>
+        <tr><th>Registered</th><td>{{ patient.registered }}</td></tr>
+      </table>
+      {% if patient.medical_history %}
+      <div style="margin-top:16px;padding:14px;background:var(--sea-light);border-radius:8px;">
+        <b style="color:var(--sea-dark);font-size:12px;text-transform:uppercase;">Medical History</b>
+        <p style="margin-top:6px;font-size:13.5px;">{{ patient.medical_history }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="card-header">
+        <h3>💊 Prescriptions</h3>
+        <a href="/admin/prescriptions/new" class="btn btn-primary btn-sm">+ New</a>
+      </div>
+      <div class="card-body" style="padding:0">
+        {% if prescriptions %}
+        <table>
+          <thead><tr><th>ID</th><th>Doctor</th><th>Diagnosis</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+            {% for rx in prescriptions %}
+            <tr>
+              <td><b>{{ rx.id }}</b></td>
+              <td>Dr. {{ rx.doctor_name }}</td>
+              <td>{{ rx.diagnosis[:25] }}…</td>
+              <td style="font-size:12px;">{{ rx.date }}</td>
+              <td><a href="/admin/prescriptions/{{ rx.id }}/pdf" class="btn btn-pdf btn-sm">📄</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}<div class="empty">No prescriptions</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>🧾 Bills</h3>
+        <a href="/admin/billing/new" class="btn btn-primary btn-sm">+ New</a>
+      </div>
+      <div class="card-body" style="padding:0">
+        {% if bills %}
+        <table>
+          <thead><tr><th>ID</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            {% for b in bills %}
+            <tr>
+              <td><b>{{ b.id }}</b></td>
+              <td>PKR {{ b.amount }}</td>
+              <td>{% if b.status=='Paid' %}<span class="badge badge-success">Paid</span>{% else %}<span class="badge badge-warning">Pending</span>{% endif %}</td>
+              <td><a href="/admin/billing/{{ b.id }}/pdf" class="btn btn-pdf btn-sm">📄</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}<div class="empty">No bills</div>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

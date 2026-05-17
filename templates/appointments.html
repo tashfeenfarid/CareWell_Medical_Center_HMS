@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set active = "appointments" %}
+{% block page_title %}Appointments{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ appointments|length }} appointment(s) total</p>
+  <a href="/admin/appointments/new" class="btn btn-primary">+ Book Appointment</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if appointments %}
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td><b style="color:var(--sea)">{{ a.id }}</b></td>
+          <td>{{ a.patient_name }}</td>
+          <td>Dr. {{ a.doctor_name }}</td>
+          <td><span class="badge badge-secondary" style="font-size:10px;">{{ a.specialization }}</span></td>
+          <td>{{ a.date }}</td>
+          <td>{{ a.time }}</td>
+          <td style="font-size:12px;color:var(--muted)">{{ a.reason or '—' }}</td>
+          <td>
+            {% if a.status=='Completed' %}<span class="badge badge-success">Completed</span>
+            {% elif a.status=='Scheduled' %}<span class="badge badge-info">Scheduled</span>
+            {% else %}<span class="badge badge-danger">Cancelled</span>{% endif %}
+          </td>
+          <td style="white-space:nowrap;">
+            <form method="post" action="/admin/appointments/{{ a.id }}/status" style="display:inline">
+              <select name="status" onchange="this.form.submit()" style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--sea-mid);">
+                <option {% if a.status=='Scheduled' %}selected{% endif %}>Scheduled</option>
+                <option {% if a.status=='Completed' %}selected{% endif %}>Completed</option>
+                <option {% if a.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+              </select>
+            </form>
+            <a href="/admin/appointments/{{ a.id }}/pdf" class="btn btn-pdf btn-sm">📄</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No appointments yet. <a href="/admin/appointments/new" style="color:var(--sea)">Book first →</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

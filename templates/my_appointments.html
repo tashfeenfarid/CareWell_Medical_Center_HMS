@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block page_title %}My Appointments{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ appointments|length }} appointment(s)</p>
+  <a href="/book" class="btn btn-primary">+ Book New</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0;">
+    {% if appointments %}
+    <table>
+      <thead><tr><th>ID</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>PDF</th></tr></thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td><b style="color:var(--sea);">{{ a.id }}</b></td>
+          <td>Dr. {{ a.doctor_name }}</td>
+          <td><span class="badge badge-secondary" style="font-size:10px;">{{ a.specialization }}</span></td>
+          <td>{{ a.date }}</td>
+          <td>{{ a.time }}</td>
+          <td style="font-size:12px;color:var(--muted);">{{ a.reason or '—' }}</td>
+          <td>
+            {% if a.status=='Completed' %}<span class="badge badge-success">✓ Completed</span>
+            {% elif a.status=='Scheduled' %}<span class="badge badge-info">🕐 Scheduled</span>
+            {% else %}<span class="badge badge-danger">✗ Cancelled</span>{% endif %}
+          </td>
+          <td><a href="/my-appointments/{{ a.id }}/pdf" class="btn btn-pdf btn-sm">📄</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No appointments yet. <a href="/book" style="color:var(--sea);">Book your first appointment →</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

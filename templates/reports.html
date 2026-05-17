@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set active = "reports" %}
+{% block page_title %}Reports{% endblock %}
+{% block content %}
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="ico">🧑‍⚕️</div>
+    <div><h3>{{ total_patients }}</h3><p>Total Patients</p></div>
+  </div>
+  <div class="stat-card">
+    <div class="ico">👨‍⚕️</div>
+    <div><h3>{{ total_doctors }}</h3><p>Total Doctors</p></div>
+  </div>
+  <div class="stat-card">
+    <div class="ico">✅</div>
+    <div><h3>{{ completed }}</h3><p>Completed Appointments</p></div>
+  </div>
+  <div class="stat-card">
+    <div class="ico">📅</div>
+    <div><h3>{{ scheduled }}</h3><p>Scheduled Appointments</p></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="stat-card" style="border-left-color:#27AE60">
+    <div class="ico" style="background:#d4edda">💰</div>
+    <div><h3 style="color:#27AE60">PKR {{ total_revenue }}</h3><p>Revenue Collected</p></div>
+  </div>
+  <div class="stat-card" style="border-left-color:#F39C12">
+    <div class="ico" style="background:#fff3cd">⏳</div>
+    <div><h3 style="color:#F39C12">PKR {{ pending_amount }}</h3><p>Pending Payments</p></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:24px;">
+  <div class="card-header"><h3>📄 Downloadable Reports</h3></div>
+  <div class="card-body">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+
+      <div style="border:1.5px solid var(--sea-mid);border-radius:12px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">📊</div>
+        <h4 style="color:var(--sea-dark);margin-bottom:6px;">Hospital Summary</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Full overview: patients, doctors, appointments & revenue</p>
+        <a href="/admin/reports/summary/pdf" class="btn btn-pdf" style="width:100%;justify-content:center;">📄 Download PDF</a>
+      </div>
+
+      <div style="border:1.5px solid var(--sea-mid);border-radius:12px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🧑‍⚕️</div>
+        <h4 style="color:var(--sea-dark);margin-bottom:6px;">Patient Reports</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Download individual patient record cards from the Patients section</p>
+        <a href="/admin/patients" class="btn btn-outline" style="width:100%;justify-content:center;">→ Go to Patients</a>
+      </div>
+
+      <div style="border:1.5px solid var(--sea-mid);border-radius:12px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🧾</div>
+        <h4 style="color:var(--sea-dark);margin-bottom:6px;">Invoices & Bills</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Download individual invoices from the Billing section</p>
+        <a href="/admin/billing" class="btn btn-outline" style="width:100%;justify-content:center;">→ Go to Billing</a>
+      </div>
+
+      <div style="border:1.5px solid var(--sea-mid);border-radius:12px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">📅</div>
+        <h4 style="color:var(--sea-dark);margin-bottom:6px;">Appointment Slips</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Download appointment confirmation slips from Appointments</p>
+        <a href="/admin/appointments" class="btn btn-outline" style="width:100%;justify-content:center;">→ Go to Appointments</a>
+      </div>
+
+      <div style="border:1.5px solid var(--sea-mid);border-radius:12px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">💊</div>
+        <h4 style="color:var(--sea-dark);margin-bottom:6px;">Prescriptions</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Download prescription PDFs from the Prescriptions section</p>
+        <a href="/admin/prescriptions" class="btn btn-outline" style="width:100%;justify-content:center;">→ Go to Prescriptions</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

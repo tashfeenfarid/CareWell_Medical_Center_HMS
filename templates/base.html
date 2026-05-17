@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareWell Medical Center CMC</title>
+<style>
+  :root{--sea:#20B2AA;--sea-dark:#148F87;--sea-light:#E0F7F5;--sea-mid:#B2DFDB;--white:#ffffff;--text:#2C3E50;--muted:#7F8C8D;--danger:#E74C3C;--success:#27AE60;--warning:#F39C12;--info:#2980B9;--sidebar-w:240px;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f4fffe;color:var(--text);display:flex;min-height:100vh;}
+  .sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--sea-dark);display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:100;}
+  .sidebar-logo{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.15);text-align:center;}
+  .sidebar-logo .cross{font-size:28px;color:white;}
+  .sidebar-logo h1{color:white;font-size:13px;font-weight:700;line-height:1.3;margin-top:6px;}
+  .sidebar-logo span{color:rgba(255,255,255,.7);font-size:11px;}
+  .nav{flex:1;padding:12px 0;}
+  .nav a{display:flex;align-items:center;gap:12px;padding:11px 22px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13.5px;transition:background .15s,color .15s;}
+  .nav a:hover,.nav a.active{background:rgba(255,255,255,.15);color:white;border-right:3px solid white;}
+  .nav a .ico{font-size:17px;width:22px;text-align:center;}
+  .nav-section{padding:10px 22px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;}
+  .sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:11px;text-align:center;}
+  .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;}
+  .topbar{background:white;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--sea-mid);position:sticky;top:0;z-index:50;}
+  .topbar h2{font-size:18px;color:var(--sea-dark);font-weight:700;}
+  .topbar-right{display:flex;align-items:center;gap:14px;}
+  .badge-date{background:var(--sea-light);color:var(--sea-dark);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+  .user-chip{display:flex;align-items:center;gap:8px;background:var(--sea-light);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;color:var(--sea-dark);}
+  .content{padding:28px;flex:1;}
+  .navbar{background:white;border-bottom:1px solid var(--sea-mid);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(32,178,170,.08);}
+  .navbar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .navbar-brand .cross{font-size:24px;color:var(--sea);}
+  .navbar-brand h1{font-size:15px;font-weight:700;color:var(--sea-dark);line-height:1.2;}
+  .navbar-brand span{font-size:11px;color:var(--muted);}
+  .navbar-links{display:flex;align-items:center;gap:8px;}
+  .navbar-links a{padding:8px 16px;border-radius:8px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--sea-dark);transition:background .15s;}
+  .navbar-links a:hover{background:var(--sea-light);}
+  .navbar-links a.btn-nav{background:var(--sea);color:white;}
+  .navbar-links a.btn-nav:hover{background:var(--sea-dark);}
+  .public-main{flex:1;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+  .stat-card{background:white;border-radius:12px;padding:22px 20px;border-left:4px solid var(--sea);box-shadow:0 2px 8px rgba(32,178,170,.1);display:flex;align-items:center;gap:16px;}
+  .stat-card .ico{width:48px;height:48px;border-radius:10px;background:var(--sea-light);display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .stat-card h3{font-size:24px;font-weight:700;color:var(--sea-dark);}
+  .stat-card p{font-size:12px;color:var(--muted);margin-top:2px;}
+  .card{background:white;border-radius:12px;box-shadow:0 2px 8px rgba(32,178,170,.08);overflow:hidden;margin-bottom:24px;}
+  .card-header{padding:16px 22px;border-bottom:1px solid var(--sea-light);display:flex;align-items:center;justify-content:space-between;}
+  .card-header h3{font-size:15px;font-weight:700;color:var(--sea-dark);}
+  .card-body{padding:20px 22px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{background:var(--sea-light);color:var(--sea-dark);font-weight:700;padding:10px 14px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;}
+  td{padding:10px 14px;border-bottom:1px solid #f0fafa;color:var(--text);}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#f7fffe;}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .15s;}
+  .btn-primary{background:var(--sea);color:white;}.btn-primary:hover{background:var(--sea-dark);}
+  .btn-success{background:var(--success);color:white;}.btn-success:hover{background:#219150;}
+  .btn-danger{background:var(--danger);color:white;}.btn-danger:hover{background:#c0392b;}
+  .btn-outline{background:white;color:var(--sea);border:1.5px solid var(--sea);}.btn-outline:hover{background:var(--sea-light);}
+  .btn-sm{padding:5px 10px;font-size:12px;}
+  .btn-pdf{background:#E74C3C;color:white;}.btn-pdf:hover{background:#c0392b;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;}
+  .badge-success{background:#d4edda;color:#155724;}.badge-warning{background:#fff3cd;color:#856404;}
+  .badge-danger{background:#f8d7da;color:#721c24;}.badge-info{background:#d1ecf1;color:#0c5460;}
+  .badge-secondary{background:#e9ecef;color:#495057;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+  input,select,textarea{padding:10px 13px;border:1.5px solid var(--sea-mid);border-radius:8px;font-size:13.5px;color:var(--text);background:white;transition:border .15s;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(32,178,170,.15);}
+  textarea{resize:vertical;min-height:90px;}
+  .auth-page{min-height:100vh;background:linear-gradient(135deg,var(--sea-light) 0%,white 60%);display:flex;align-items:center;justify-content:center;padding:30px;width:100%;}
+  .auth-card{background:white;border-radius:20px;box-shadow:0 8px 40px rgba(32,178,170,.15);width:100%;max-width:440px;overflow:hidden;}
+  .auth-header{background:var(--sea-dark);padding:32px;text-align:center;}
+  .auth-header .cross{font-size:36px;color:white;display:block;margin-bottom:8px;}
+  .auth-header h1{color:white;font-size:18px;font-weight:700;}
+  .auth-header p{color:rgba(255,255,255,.75);font-size:13px;margin-top:4px;}
+  .auth-body{padding:32px;}
+  .auth-footer{text-align:center;margin-top:20px;font-size:13px;color:var(--muted);}
+  .auth-footer a{color:var(--sea);font-weight:600;text-decoration:none;}
+  .error-box{background:#fdf2f2;border:1px solid #f5c6cb;border-radius:8px;padding:12px 16px;color:#721c24;font-size:13px;margin-bottom:16px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .empty{text-align:center;padding:40px;color:var(--muted);font-size:14px;}
+  .flex-between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+{% if current_user and current_user.role == "admin" %}
+<aside class="sidebar">
+  <div class="sidebar-logo"><div class="cross">✚</div><h1>CareWell Medical Center</h1><span>Admin Panel</span></div>
+  <nav class="nav">
+    <div class="nav-section">Main</div>
+    <a href="/admin" class="{{ 'active' if active=='dashboard' else '' }}"><span class="ico">🏠</span> Dashboard</a>
+    <div class="nav-section">Hospital</div>
+    <a href="/admin/patients" class="{{ 'active' if active=='patients' else '' }}"><span class="ico">🧑‍⚕️</span> Patients</a>
+    <a href="/admin/doctors" class="{{ 'active' if active=='doctors' else '' }}"><span class="ico">👨‍⚕️</span> Doctors</a>
+    <a href="/admin/appointments" class="{{ 'active' if active=='appointments' else '' }}"><span class="ico">📅</span> Appointments</a>
+    <a href="/admin/prescriptions" class="{{ 'active' if active=='prescriptions' else '' }}"><span class="ico">💊</span> Prescriptions</a>
+    <a href="/admin/billing" class="{{ 'active' if active=='billing' else '' }}"><span class="ico">🧾</span> Billing</a>
+    <a href="/admin/reports" class="{{ 'active' if active=='reports' else '' }}"><span class="ico">📊</span> Reports</a>
+    <div class="nav-section">Management</div>
+    <a href="/admin/users" class="{{ 'active' if active=='users' else '' }}"><span class="ico">👥</span> Users</a>
+    <a href="/logout"><span class="ico">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer">© 2024 CareWell CMC</div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <h2>{% block page_title %}{% endblock %}</h2>
+    <div class="topbar-right"><span class="badge-date" id="live-date"></span><span class="user-chip">🔑 {{ current_user.username }} <span style="background:var(--sea);color:white;padding:1px 6px;border-radius:8px;font-size:10px;">ADMIN</span></span></div>
+  </div>
+  <div class="content">{% block content %}{% endblock %}</div>
+</main>
+
+{% elif current_user %}
+<aside class="sidebar">
+  <div class="sidebar-logo"><div class="cross">✚</div><h1>CareWell Medical Center</h1><span>Patient Portal</span></div>
+  <nav class="nav">
+    <a href="/dashboard" class="{{ 'active' if active=='dashboard' else '' }}"><span class="ico">🏠</span> My Dashboard</a>
+    <a href="/book" class="{{ 'active' if active=='book' else '' }}"><span class="ico">📅</span> Book Appointment</a>
+    <a href="/my-appointments" class="{{ 'active' if active=='appointments' else '' }}"><span class="ico">📋</span> My Appointments</a>
+    <a href="/logout"><span class="ico">🚪</span> Logout</a>
+  </nav>
+  <div class="sidebar-footer">© 2024 CareWell CMC</div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <h2>{{ self.page_title() }}</h2>
+    <div class="topbar-right"><span class="badge-date" id="live-date"></span><span class="user-chip">👤 {{ current_user.username }}</span></div>
+  </div>
+  <div class="content">{{ self.content() }}</div>
+</main>
+
+{% else %}
+<div style="width:100%;flex-direction:column;display:flex;">
+  <nav class="navbar">
+    <a href="/" class="navbar-brand"><span class="cross">✚</span><div><h1>CareWell Medical Center</h1><span>CMC — Quality Care, Every Time</span></div></a>
+    <div class="navbar-links">
+      <a href="/">Home</a>
+      <a href="/book">Book Appointment</a>
+      <a href="/login">Login</a>
+      <a href="/signup" class="btn-nav">Sign Up</a>
+    </div>
+  </nav>
+  <div style="flex:1;">{{ self.content() }}</div>
+  <footer style="background:var(--sea-dark);color:rgba(255,255,255,.7);text-align:center;padding:20px;font-size:12px;">
+    © 2024 CareWell Medical Center CMC &nbsp;|&nbsp; 123 Health Avenue, Karachi &nbsp;|&nbsp; +92-21-3456-7890
+  </footer>
+</div>
+{% endif %}
+
+<script>
+function ud(){var e=document.getElementById('live-date');if(e)e.textContent=new Date().toLocaleDateString('en-PK',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});}
+ud();setInterval(ud,60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set active = "prescriptions" %}
+{% block page_title %}New Prescription{% endblock %}
+{% block content %}
+<div style="max-width:760px;">
+  <div class="card">
+    <div class="card-header"><h3>💊 Write Prescription</h3></div>
+    <div class="card-body">
+      <form method="post" action="/admin/prescriptions/new">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Patient *</label>
+            <select name="patient_id" required>
+              <option value="">Select patient</option>
+              {% for p in patients %}<option value="{{ p.id }}">{{ p.id }} – {{ p.name }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Doctor *</label>
+            <select name="doctor_id" required>
+              <option value="">Select doctor</option>
+              {% for d in doctors %}<option value="{{ d.id }}">Dr. {{ d.name }} ({{ d.specialization }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Diagnosis *</label>
+            <input type="text" name="diagnosis" required placeholder="e.g. Acute Bronchitis, Hypertension…">
+          </div>
+          <div class="form-group full">
+            <label>Medicines (one per line) *</label>
+            <textarea name="medicines" required placeholder="e.g.&#10;Amoxicillin 500mg – 1 tablet 3× daily for 7 days&#10;Paracetamol 500mg – 1 tablet as needed&#10;Vitamin C 1000mg – 1 tablet daily"></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Instructions / Advice</label>
+            <textarea name="instructions" placeholder="Rest, fluid intake, dietary advice…"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Follow-up Date</label>
+            <input type="date" name="follow_up">
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:22px;">
+          <button type="submit" class="btn btn-primary">💾 Save Prescription</button>
+          <a href="/admin/prescriptions" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

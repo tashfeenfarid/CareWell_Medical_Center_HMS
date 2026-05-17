@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set active = "doctors" %}
+{% block page_title %}Doctors{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ doctors|length }} doctor(s) on staff</p>
+  <a href="/admin/doctors/new" class="btn btn-primary">+ Add Doctor</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if doctors %}
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Phone</th><th>Experience</th><th>Schedule</th></tr></thead>
+      <tbody>
+        {% for d in doctors %}
+        <tr>
+          <td><b style="color:var(--sea)">{{ d.id }}</b></td>
+          <td><b>Dr. {{ d.name }}</b></td>
+          <td><span class="badge badge-secondary">{{ d.specialization }}</span></td>
+          <td>{{ d.phone }}</td>
+          <td>{{ d.experience or '—' }}</td>
+          <td style="font-size:12px;color:var(--muted)">{{ d.schedule or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No doctors added yet. <a href="/admin/doctors/new" style="color:var(--sea)">Add first doctor →</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

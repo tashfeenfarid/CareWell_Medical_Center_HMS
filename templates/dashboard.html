@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% set active = "dashboard" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="ico">🧑‍⚕️</div>
+    <div><h3>{{ total_patients }}</h3><p>Total Patients</p></div>
+  </div>
+  <div class="stat-card">
+    <div class="ico">👨‍⚕️</div>
+    <div><h3>{{ total_doctors }}</h3><p>Total Doctors</p></div>
+  </div>
+  <div class="stat-card">
+    <div class="ico">📅</div>
+    <div><h3>{{ today_appointments }}</h3><p>Today's Appointments</p></div>
+  </div>
+  <div class="stat-card">
+    <div class="ico">💰</div>
+    <div><h3>PKR {{ total_revenue }}</h3><p>Total Revenue</p></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-header">
+      <h3>🧑‍⚕️ Recent Patients</h3>
+      <a href="/patients/new" class="btn btn-primary btn-sm">+ Add Patient</a>
+    </div>
+    <div class="card-body" style="padding:0">
+      {% if recent_patients %}
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th></tr></thead>
+        <tbody>
+          {% for p in recent_patients %}
+          <tr>
+            <td><a href="/patients/{{ p.id }}" style="color:var(--sea);font-weight:600;">{{ p.id }}</a></td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.phone }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<div class="empty">No patients yet</div>{% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>📅 Recent Appointments</h3>
+      <a href="/appointments/new" class="btn btn-primary btn-sm">+ Book</a>
+    </div>
+    <div class="card-body" style="padding:0">
+      {% if recent_appointments %}
+      <table>
+        <thead><tr><th>ID</th><th>Patient</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for a in recent_appointments %}
+          <tr>
+            <td><b>{{ a.id }}</b></td>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.date }}</td>
+            <td>
+              {% if a.status == 'Completed' %}<span class="badge badge-success">Completed</span>
+              {% elif a.status == 'Scheduled' %}<span class="badge badge-info">Scheduled</span>
+              {% else %}<span class="badge badge-danger">Cancelled</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<div class="empty">No appointments yet</div>{% endif %}
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:4px;">
+  <a href="/prescriptions/new" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:14px;">
+    <div style="font-size:32px;">💊</div>
+    <div><h4 style="color:var(--sea-dark)">New Prescription</h4><p style="font-size:12px;color:var(--muted)">Write a prescription</p></div>
+  </a>
+  <a href="/billing/new" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:14px;">
+    <div style="font-size:32px;">🧾</div>
+    <div><h4 style="color:var(--sea-dark)">Generate Invoice</h4><p style="font-size:12px;color:var(--muted)">Create patient bill</p></div>
+  </a>
+  <a href="/reports/summary/pdf" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:14px;">
+    <div style="font-size:32px;">📄</div>
+    <div><h4 style="color:var(--sea-dark)">Download Report</h4><p style="font-size:12px;color:var(--muted)">Full hospital summary PDF</p></div>
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set active = "patients" %}
+{% block page_title %}Patients{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ patients|length }} patient(s) registered</p>
+  <a href="/admin/patients/new" class="btn btn-primary">+ Register Patient</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if patients %}
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Blood</th><th>Phone</th><th>Registered</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td><b style="color:var(--sea)">{{ p.id }}</b></td>
+          <td><a href="/admin/patients/{{ p.id }}" style="color:var(--text);text-decoration:none;font-weight:600;">{{ p.name }}</a></td>
+          <td>{{ p.age }}</td>
+          <td>{{ p.gender }}</td>
+          <td><span class="badge badge-info">{{ p.blood_group or '—' }}</span></td>
+          <td>{{ p.phone }}</td>
+          <td style="color:var(--muted);font-size:12px;">{{ p.registered }}</td>
+          <td style="white-space:nowrap;">
+            <a href="/admin/patients/{{ p.id }}" class="btn btn-outline btn-sm">View</a>
+            <a href="/admin/patients/{{ p.id }}/pdf" class="btn btn-pdf btn-sm">📄 PDF</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No patients registered yet. <a href="/admin/patients/new" style="color:var(--sea)">Register the first one →</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

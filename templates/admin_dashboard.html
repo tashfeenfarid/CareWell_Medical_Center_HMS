@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:28px;">
+  <div class="stat-card"><div class="ico">🧑‍⚕️</div><div><h3>{{ total_patients }}</h3><p>Patients</p></div></div>
+  <div class="stat-card"><div class="ico">👨‍⚕️</div><div><h3>{{ total_doctors }}</h3><p>Doctors</p></div></div>
+  <div class="stat-card"><div class="ico">📅</div><div><h3>{{ today_appointments }}</h3><p>Today</p></div></div>
+  <div class="stat-card"><div class="ico">👥</div><div><h3>{{ total_users }}</h3><p>Users</p></div></div>
+  <div class="stat-card" style="border-left-color:#27AE60;"><div class="ico" style="background:#d4edda;">💰</div><div><h3 style="color:#27AE60;">PKR {{ total_revenue }}</h3><p>Revenue</p></div></div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-header">
+      <h3>🧑‍⚕️ Recent Patients</h3>
+      <a href="/admin/patients/new" class="btn btn-primary btn-sm">+ Add</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      {% if recent_patients %}
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th></tr></thead>
+        <tbody>
+          {% for p in recent_patients %}
+          <tr>
+            <td><a href="/admin/patients/{{ p.id }}" style="color:var(--sea);font-weight:600;">{{ p.id }}</a></td>
+            <td>{{ p.name }}</td><td>{{ p.age }}</td><td>{{ p.phone }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<div class="empty">No patients yet</div>{% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>📅 Recent Appointments</h3>
+      <a href="/admin/appointments/new" class="btn btn-primary btn-sm">+ Book</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      {% if recent_appointments %}
+      <table>
+        <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for a in recent_appointments %}
+          <tr>
+            <td>{{ a.patient_name }}</td>
+            <td>Dr. {{ a.doctor_name }}</td>
+            <td>{{ a.date }}</td>
+            <td>
+              {% if a.status=='Completed' %}<span class="badge badge-success">Done</span>
+              {% elif a.status=='Scheduled' %}<span class="badge badge-info">Scheduled</span>
+              {% else %}<span class="badge badge-danger">Cancelled</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<div class="empty">No appointments yet</div>{% endif %}
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+  <a href="/admin/prescriptions/new" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:12px;">
+    <div style="font-size:28px;">💊</div><div><h4 style="color:var(--sea-dark);">New Prescription</h4><p style="font-size:12px;color:var(--muted);">Write Rx</p></div>
+  </a>
+  <a href="/admin/billing/new" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:12px;">
+    <div style="font-size:28px;">🧾</div><div><h4 style="color:var(--sea-dark);">New Invoice</h4><p style="font-size:12px;color:var(--muted);">Generate bill</p></div>
+  </a>
+  <a href="/admin/users" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:12px;">
+    <div style="font-size:28px;">👥</div><div><h4 style="color:var(--sea-dark);">Manage Users</h4><p style="font-size:12px;color:var(--muted);">View registered users</p></div>
+  </a>
+  <a href="/admin/reports/summary/pdf" class="card" style="text-decoration:none;padding:20px;display:flex;align-items:center;gap:12px;">
+    <div style="font-size:28px;">📄</div><div><h4 style="color:var(--sea-dark);">Download Report</h4><p style="font-size:12px;color:var(--muted);">Full summary PDF</p></div>
+  </a>
+</div>
+{% endblock %}

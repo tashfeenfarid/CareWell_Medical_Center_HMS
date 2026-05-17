@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set active = "billing" %}
+{% block page_title %}Billing{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ bills|length }} invoice(s) total</p>
+  <a href="/admin/billing/new" class="btn btn-primary">+ New Invoice</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if bills %}
+    <table>
+      <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Amount (PKR)</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for b in bills %}
+        <tr>
+          <td><b style="color:var(--sea)">{{ b.id }}</b></td>
+          <td>{{ b.patient_name }}</td>
+          <td>Dr. {{ b.doctor_name }}</td>
+          <td><b>{{ b.amount }}</b></td>
+          <td style="font-size:12px;">{{ b.date }}</td>
+          <td>
+            {% if b.status=='Paid' %}<span class="badge badge-success">✓ Paid</span>
+            {% else %}<span class="badge badge-warning">⏳ Pending</span>{% endif %}
+          </td>
+          <td style="white-space:nowrap;">
+            {% if b.status != 'Paid' %}
+            <form method="post" action="/admin/billing/{{ b.id }}/pay" style="display:inline">
+              <button type="submit" class="btn btn-success btn-sm">✓ Mark Paid</button>
+            </form>
+            {% endif %}
+            <a href="/admin/billing/{{ b.id }}/pdf" class="btn btn-pdf btn-sm">📄 Invoice</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No bills yet. <a href="/admin/billing/new" style="color:var(--sea)">Create first invoice →</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

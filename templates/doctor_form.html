@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set active = "doctors" %}
+{% block page_title %}Add Doctor{% endblock %}
+{% block content %}
+<div style="max-width:760px;">
+  <div class="card">
+    <div class="card-header"><h3>👨‍⚕️ Add Doctor</h3></div>
+    <div class="card-body">
+      <form method="post" action="/admin/doctors/new">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" required placeholder="e.g. Aisha Siddiqui">
+          </div>
+          <div class="form-group">
+            <label>Specialization *</label>
+            <select name="specialization" required>
+              <option value="">Select specialization</option>
+              <option>General Physician</option><option>Cardiologist</option>
+              <option>Neurologist</option><option>Orthopedic</option>
+              <option>Pediatrician</option><option>Gynecologist</option>
+              <option>Dermatologist</option><option>Ophthalmologist</option>
+              <option>ENT Specialist</option><option>Urologist</option>
+              <option>Oncologist</option><option>Psychiatrist</option>
+              <option>Radiologist</option><option>Anesthesiologist</option>
+              <option>Emergency Medicine</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="text" name="phone" required placeholder="+92-300-0000000">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="doctor@carewellcmc.pk">
+          </div>
+          <div class="form-group">
+            <label>Experience</label>
+            <input type="text" name="experience" placeholder="e.g. 10 years">
+          </div>
+          <div class="form-group">
+            <label>Schedule</label>
+            <input type="text" name="schedule" placeholder="e.g. Mon–Fri 9am–5pm">
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:22px;">
+          <button type="submit" class="btn btn-primary">💾 Add Doctor</button>
+          <a href="/admin/doctors" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set active = "prescriptions" %}
+{% block page_title %}Prescriptions{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ prescriptions|length }} prescription(s) total</p>
+  <a href="/admin/prescriptions/new" class="btn btn-primary">+ New Prescription</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0">
+    {% if prescriptions %}
+    <table>
+      <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Diagnosis</th><th>Date</th><th>Follow-up</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for rx in prescriptions %}
+        <tr>
+          <td><b style="color:var(--sea)">{{ rx.id }}</b></td>
+          <td>{{ rx.patient_name }}</td>
+          <td>Dr. {{ rx.doctor_name }}</td>
+          <td>{{ rx.diagnosis[:40] }}{% if rx.diagnosis|length > 40 %}…{% endif %}</td>
+          <td style="font-size:12px;">{{ rx.date }}</td>
+          <td style="font-size:12px;color:var(--muted)">{{ rx.follow_up or '—' }}</td>
+          <td><a href="/admin/prescriptions/{{ rx.id }}/pdf" class="btn btn-pdf btn-sm">📄 Download</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No prescriptions yet. <a href="/admin/prescriptions/new" style="color:var(--sea)">Write first →</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

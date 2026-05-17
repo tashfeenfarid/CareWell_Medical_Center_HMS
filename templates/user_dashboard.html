@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block page_title %}My Dashboard{% endblock %}
+{% block content %}
+<div style="margin-bottom:24px;">
+  <h2 style="color:var(--sea-dark);">Welcome back, {{ current_user.username }}! 👋</h2>
+  <p style="color:var(--muted);margin-top:4px;">Manage your appointments at CareWell Medical Center CMC.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;">
+  <div class="stat-card">
+    <div class="ico">📅</div>
+    <div><h3>{{ appointments|length }}</h3><p>My Appointments</p></div>
+  </div>
+  <div class="stat-card" style="border-left-color:#27AE60;">
+    <div class="ico" style="background:#d4edda;">✅</div>
+    <div><h3>{{ appointments|selectattr('status','equalto','Completed')|list|length }}</h3><p>Completed</p></div>
+  </div>
+  <div class="stat-card" style="border-left-color:#2980B9;">
+    <div class="ico" style="background:#d1ecf1;">🕐</div>
+    <div><h3>{{ appointments|selectattr('status','equalto','Scheduled')|list|length }}</h3><p>Scheduled</p></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-header">
+      <h3>📅 My Recent Appointments</h3>
+      <a href="/book" class="btn btn-primary btn-sm">+ Book New</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      {% if appointments %}
+      <table>
+        <thead><tr><th>ID</th><th>Doctor</th><th>Date</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for a in appointments[:5] %}
+          <tr>
+            <td><b style="color:var(--sea);">{{ a.id }}</b></td>
+            <td>Dr. {{ a.doctor_name }}</td>
+            <td>{{ a.date }}</td>
+            <td>
+              {% if a.status=='Completed' %}<span class="badge badge-success">Completed</span>
+              {% elif a.status=='Scheduled' %}<span class="badge badge-info">Scheduled</span>
+              {% else %}<span class="badge badge-danger">Cancelled</span>{% endif %}
+            </td>
+            <td><a href="/my-appointments/{{ a.id }}/pdf" class="btn btn-pdf btn-sm">📄</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No appointments yet. <a href="/book" style="color:var(--sea);">Book your first →</a></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>👨‍⚕️ Available Doctors</h3></div>
+    <div class="card-body" style="padding:0;">
+      <table>
+        <thead><tr><th>Doctor</th><th>Specialization</th><th></th></tr></thead>
+        <tbody>
+          {% for d in doctors %}
+          <tr>
+            <td><b>Dr. {{ d.name }}</b><br><small style="color:var(--muted);">{{ d.schedule }}</small></td>
+            <td><span class="badge badge-info">{{ d.specialization }}</span></td>
+            <td><a href="/book" class="btn btn-primary btn-sm">Book</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

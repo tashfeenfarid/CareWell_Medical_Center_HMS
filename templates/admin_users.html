@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block page_title %}User Management{% endblock %}
+{% block content %}
+<div class="flex-between" style="margin-bottom:20px;">
+  <p style="color:var(--muted);font-size:13px;">{{ users|length }} registered user(s)</p>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0;">
+    {% if users %}
+    <table>
+      <thead><tr><th>ID</th><th>Full Name</th><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><b style="color:var(--sea);">{{ u.id }}</b></td>
+          <td>{{ u.full_name }}</td>
+          <td>@{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <form method="post" action="/admin/users/{{ u.id }}/role" style="display:inline;">
+              <select name="role" onchange="this.form.submit()" style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--sea-mid);">
+                <option {% if u.role=='user' %}selected{% endif %}>user</option>
+                <option {% if u.role=='admin' %}selected{% endif %}>admin</option>
+              </select>
+            </form>
+          </td>
+          <td style="font-size:12px;color:var(--muted);">{{ u.created }}</td>
+          <td>
+            <form method="post" action="/admin/users/{{ u.id }}/delete" style="display:inline;" onsubmit="return confirm('Delete user {{ u.username }}?')">
+              <button type="submit" class="btn btn-danger btn-sm">🗑 Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No registered users yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

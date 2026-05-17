@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block page_title %}Home{% endblock %}
+{% block content %}
+<!-- Hero -->
+<div style="background:linear-gradient(135deg,var(--sea-dark) 0%,var(--sea) 100%);padding:80px 40px;text-align:center;color:white;">
+  <div style="font-size:56px;margin-bottom:16px;">✚</div>
+  <h1 style="font-size:36px;font-weight:800;margin-bottom:10px;">CareWell Medical Center</h1>
+  <p style="font-size:16px;opacity:.85;max-width:520px;margin:0 auto 32px;">CMC — Professional healthcare you can trust. Book appointments, consult top doctors, and manage your health journey.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="/book" class="btn btn-primary" style="background:white;color:var(--sea-dark);font-size:15px;padding:12px 28px;">📅 Book Appointment</a>
+    <a href="/signup" class="btn btn-outline" style="border-color:white;color:white;font-size:15px;padding:12px 28px;">👤 Create Account</a>
+  </div>
+</div>
+
+<!-- Stats -->
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--sea-dark);">
+  <div style="padding:28px;text-align:center;border-right:1px solid rgba(255,255,255,.15);">
+    <h2 style="color:white;font-size:32px;font-weight:800;">{{ doctors|length }}+</h2>
+    <p style="color:rgba(255,255,255,.7);font-size:13px;">Specialist Doctors</p>
+  </div>
+  <div style="padding:28px;text-align:center;border-right:1px solid rgba(255,255,255,.15);">
+    <h2 style="color:white;font-size:32px;font-weight:800;">24/7</h2>
+    <p style="color:rgba(255,255,255,.7);font-size:13px;">Emergency Services</p>
+  </div>
+  <div style="padding:28px;text-align:center;">
+    <h2 style="color:white;font-size:32px;font-weight:800;">100%</h2>
+    <p style="color:rgba(255,255,255,.7);font-size:13px;">Patient Satisfaction</p>
+  </div>
+</div>
+
+<!-- Doctors -->
+<div style="padding:60px 40px;background:#f4fffe;">
+  <h2 style="text-align:center;color:var(--sea-dark);font-size:26px;margin-bottom:8px;">Our Specialists</h2>
+  <p style="text-align:center;color:var(--muted);margin-bottom:40px;">Book a consultation with our experienced medical team</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;max-width:1000px;margin:0 auto;">
+    {% for d in doctors %}
+    <div style="background:white;border-radius:14px;padding:28px;text-align:center;box-shadow:0 2px 12px rgba(32,178,170,.1);border-top:4px solid var(--sea);">
+      <div style="width:64px;height:64px;background:var(--sea-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;">👨‍⚕️</div>
+      <h3 style="color:var(--sea-dark);font-size:16px;margin-bottom:4px;">Dr. {{ d.name }}</h3>
+      <span class="badge badge-info" style="margin-bottom:10px;display:inline-block;">{{ d.specialization }}</span>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">🕐 {{ d.schedule }}</p>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">📋 {{ d.experience }} experience</p>
+      <a href="/book?doctor={{ d.id }}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Book Appointment</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Services -->
+<div style="padding:60px 40px;background:white;">
+  <h2 style="text-align:center;color:var(--sea-dark);font-size:26px;margin-bottom:40px;">Our Services</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;max-width:900px;margin:0 auto;">
+    {% for s in [('🫀','Cardiology','Heart & cardiovascular care'),('🧠','Neurology','Brain & nervous system'),('👶','Pediatrics','Child healthcare'),('🦴','Orthopedics','Bone & joint care'),('💊','General Medicine','Primary healthcare'),('🔬','Laboratory','Diagnostic tests')] %}
+    <div style="text-align:center;padding:24px 16px;border-radius:12px;border:1.5px solid var(--sea-mid);">
+      <div style="font-size:36px;margin-bottom:10px;">{{ s[0] }}</div>
+      <h4 style="color:var(--sea-dark);margin-bottom:6px;">{{ s[1] }}</h4>
+      <p style="font-size:12px;color:var(--muted);">{{ s[2] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="background:var(--sea-light);padding:50px 40px;text-align:center;">
+  <h2 style="color:var(--sea-dark);font-size:24px;margin-bottom:12px;">Ready to book your appointment?</h2>
+  <p style="color:var(--muted);margin-bottom:24px;">No registration required. Just fill in your details and choose a doctor.</p>
+  <a href="/book" class="btn btn-primary" style="font-size:15px;padding:14px 36px;">📅 Book Now — It's Free</a>
+</div>
+{% endblock %}

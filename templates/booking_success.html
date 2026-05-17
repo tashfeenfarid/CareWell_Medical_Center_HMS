@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block page_title %}Booking Confirmed{% endblock %}
+{% block content %}
+<div style="max-width:560px;margin:60px auto;padding:0 20px;text-align:center;">
+  <div style="font-size:64px;margin-bottom:16px;">✅</div>
+  <h1 style="color:var(--sea-dark);font-size:28px;margin-bottom:10px;">Appointment Confirmed!</h1>
+  <p style="color:var(--muted);margin-bottom:32px;">Your appointment has been successfully booked at CareWell Medical Center CMC.</p>
+  <div class="card" style="text-align:left;">
+    <div class="card-header"><h3>📋 Appointment Details</h3></div>
+    <div class="card-body" style="padding:0;">
+      <table>
+        <tr><th>Appointment ID</th><td><b style="color:var(--sea)">{{ appointment.id }}</b></td></tr>
+        <tr><th>Patient Name</th><td>{{ appointment.patient_name }}</td></tr>
+        <tr><th>Doctor</th><td>Dr. {{ appointment.doctor_name }}</td></tr>
+        <tr><th>Specialization</th><td>{{ appointment.specialization }}</td></tr>
+        <tr><th>Date</th><td>{{ appointment.date }}</td></tr>
+        <tr><th>Time</th><td>{{ appointment.time }}</td></tr>
+        <tr><th>Reason</th><td>{{ appointment.reason or '—' }}</td></tr>
+        <tr><th>Status</th><td><span class="badge badge-info">Scheduled</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top:24px;padding:16px;background:var(--sea-light);border-radius:10px;font-size:13px;color:var(--sea-dark);">
+    📌 Please arrive <b>15 minutes early</b> and bring a valid ID.<br>For queries call: <b>+92-21-3456-7890</b>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
+    <a href="/book" class="btn btn-primary">Book Another</a>
+    <a href="/" class="btn btn-outline">← Back to Home</a>
+    {% if current_user %}<a href="/my-appointments" class="btn btn-outline">My Appointments</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set active = "billing" %}
+{% block page_title %}New Invoice{% endblock %}
+{% block content %}
+<div style="max-width:760px;">
+  <div class="card">
+    <div class="card-header"><h3>🧾 Generate Invoice</h3></div>
+    <div class="card-body">
+      <form method="post" action="/admin/billing/new">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Patient *</label>
+            <select name="patient_id" required>
+              <option value="">Select patient</option>
+              {% for p in patients %}<option value="{{ p.id }}">{{ p.id }} – {{ p.name }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Doctor *</label>
+            <select name="doctor_id" required>
+              <option value="">Select doctor</option>
+              {% for d in doctors %}<option value="{{ d.id }}">Dr. {{ d.name }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Services Rendered (one per line) *</label>
+            <textarea name="services" required placeholder="e.g.&#10;Consultation Fee&#10;Blood Test – CBC&#10;X-Ray Chest&#10;Medicines"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Total Amount (PKR) *</label>
+            <input type="number" name="amount" required placeholder="e.g. 3500" min="0">
+          </div>
+          <div class="form-group">
+            <label>Payment Status</label>
+            <select name="status">
+              <option>Pending</option><option>Paid</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Insurance, discounts, special notes…"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:22px;">
+          <button type="submit" class="btn btn-primary">🧾 Generate Invoice</button>
+          <a href="/admin/billing" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
